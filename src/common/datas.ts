@@ -253,7 +253,14 @@ export const caseStudies: CaseStudy[] = [
     period: '2026.07 ~ 진행 중',
     role: '기획, 개발, 스토어 심사, 운영',
     stack: ['Flutter', 'Supabase', 'PostgreSQL'],
-    links: [{ label: '소개 페이지', href: 'https://sudoku.jaywithme.com' }],
+    links: [
+      { label: '소개 페이지', href: 'https://sudoku.jaywithme.com' },
+      {
+        label: 'App Store',
+        href: 'https://apps.apple.com/kr/app/%EC%8A%A4%EB%8F%84%EC%BF%A0-%EB%A6%AC%EA%B7%B8-%EB%91%90%EB%87%8C-%ED%9B%88%EB%A0%A8-%EB%85%BC%EB%A6%AC-%ED%8D%BC%EC%A6%90/id6794986328',
+      },
+      { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=jaywithme.sudoku' },
+    ],
     numbers: [
       { before: '3.5%', value: '28.6%', label: '1:1 매칭 성공률', hideOnDetail: true },
       { value: '1개월', label: '개발 시작부터 양대 스토어 출시' },
