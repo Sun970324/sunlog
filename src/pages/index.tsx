@@ -4,7 +4,6 @@ import TopBar from '@/components/top-bar';
 import Container from '@/components/elements/container';
 import Hero from '@/components/sections/hero';
 import Work from '@/components/sections/work';
-import OtherProjects from '@/components/sections/other-projects';
 import Skills from '@/components/sections/skills';
 import Career from '@/components/sections/career';
 import { caseStudies } from '@/common/datas';
@@ -38,9 +37,6 @@ export default function Home() {
         {/* Work와 Career에 옅은 배경색을 깔아 섹션을 번갈아 나눈다. */}
         <section id='work' className='bg-subtle'>
           <Work selected={selected} onSelect={select} />
-        </section>
-        <section id='other-projects'>
-          <OtherProjects />
         </section>
         <section id='career' className='bg-subtle pb-16 pt-16 md:pb-24 md:pt-24'>
           <Container
