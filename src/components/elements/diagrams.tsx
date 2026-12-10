@@ -108,24 +108,19 @@ function DayAxis() {
 
 const sudokuMatching: Diagram = {
   caption:
-    '매칭 범위를 넓히자 성공률이 오히려 1.0%로 떨어져 시간대별 대기열 진입 인원을 세어 보니 같은 시간에 기다리는 사용자가 적었습니다. 피크타임으로 사용자를 모으자 12.7%, 대기열 진입 알림까지 보내자 28.6%로 오르고 평균 대기는 760초에서 10.5초로 줄었습니다.',
+    '매칭 범위를 넓혀도 효과가 없어 시간대별 대기열 진입 인원을 세어 보니 같은 시간에 기다리는 사용자가 적었습니다. 랭크전을 22~23시 한 시간으로 모으고 대기열 진입 알림을 보내자 매칭 성공률이 2.8%에서 32.7%로 올랐습니다.',
   metrics: [
     {
       label: '1:1 매칭 성공률',
-      before: { value: 3.5, text: '3.5%' },
-      after: { value: 28.6, text: '28.6%' },
-    },
-    {
-      label: '평균 매칭 대기',
-      before: { value: 760, text: '760초' },
-      after: { value: 10.5, text: '10.5초' },
+      before: { value: 2.8, text: '2.8%' },
+      after: { value: 32.7, text: '32.7%' },
     },
   ],
   before: {
     label: '개선 전',
     svg: (
       <svg viewBox='0 0 320 264' className='h-auto w-full' role='img'>
-        <title>개선 전: 대기열 진입이 하루에 흩어져 314번 중 11번만 매칭</title>
+        <title>개선 전: 대기열 진입이 하루에 흩어져 607번 중 17번만 매칭</title>
         <ArrowHead id='match-before-arrow' />
         <text x={16} y={24} fontSize={11} fill={MUTED}>
           시간대별 대기열 진입
@@ -137,12 +132,12 @@ const sudokuMatching: Diagram = {
         </text>
         <Box x={60} y={114} w={200} lines={['1차: 매칭 티어 범위 확대']} />
         <text x={160} y={168} textAnchor='middle' fontSize={11} fill={ACCENT}>
-          성공률 오히려 1.0%로 하락
+          매칭 성공률 변화 없음
         </text>
         <Arrow d='M160 176V190' marker='match-before-arrow' />
-        <Box x={50} y={190} w={220} lines={['314번 중 매칭 11번 (3.5%)']} color={ACCENT} />
+        <Box x={50} y={190} w={220} lines={['607번 중 매칭 17번 (2.8%)']} color={ACCENT} />
         <text x={160} y={246} textAnchor='middle' fontSize={11} fill={MUTED}>
-          평균 대기 760초
+          5분 안에 매칭된 경우만 셈
         </text>
       </svg>
     ),
@@ -151,14 +146,14 @@ const sudokuMatching: Diagram = {
     label: '개선 후',
     svg: (
       <svg viewBox='0 0 320 264' className='h-auto w-full' role='img'>
-        <title>개선 후: 피크타임에 진입을 모으고 알림을 보내 105번 중 30번 매칭</title>
+        <title>개선 후: 22~23시에 진입을 모으고 알림을 보내 843번 중 276번 매칭</title>
         <ArrowHead id='match-after-arrow' />
         <text x={16} y={24} fontSize={11} fill={MUTED}>
           시간대별 대기열 진입
         </text>
         <rect x={180} y={36} width={84} height={34} rx={4} fill='none' stroke={ACCENT} />
         <text x={222} y={24} textAnchor='middle' fontSize={11} fill={ACCENT}>
-          피크타임
+          22~23시
         </text>
         <Dots xs={[44, 120, 190, 200, 210, 220, 230, 240, 250]} />
         <DayAxis />
@@ -166,9 +161,9 @@ const sudokuMatching: Diagram = {
         <Arrow d='M140 121H176' marker='match-after-arrow' />
         <Box x={176} y={104} w={128} lines={['접속자에게 알림']} stroke={ACCENT} />
         <Arrow d='M240 138V190' marker='match-after-arrow' />
-        <Box x={50} y={190} w={220} lines={['105번 중 매칭 30번 (28.6%)']} color={ACCENT} />
+        <Box x={50} y={190} w={220} lines={['843번 중 매칭 276번 (32.7%)']} color={ACCENT} />
         <text x={160} y={246} textAnchor='middle' fontSize={11} fill={MUTED}>
-          평균 대기 10.5초
+          봇 없이 사람끼리만 매칭
         </text>
       </svg>
     ),

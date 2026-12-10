@@ -5,7 +5,7 @@ import { useState } from 'react';
 
 const NAME = "Sun's log";
 const DESCRIPTION =
-  "사용자를 멈춰 세우는 문제는 끝까지 파고들어 해결하는 프론트엔드 개발자 윤선웅의 포트폴리오, Sun's log. 구인구직 서비스의 지도 마커 표시를 30초에서 2초로, 모의 티켓팅 서비스의 모바일 LCP를 6.46초에서 2.29초로, 실시간 대결 앱의 매칭 성공률을 3.5%에서 28.6%로 개선했습니다. Next.js, Flutter.";
+  "사용자가 남는 이유를 데이터에서 찾고 직접 만들어 검증하는 윤선웅의 포트폴리오, Sun's log. 실시간 대결 스도쿠 앱의 DAU를 38에서 107로 키우고 오늘의 스도쿠 완주 비율을 38%에서 61%로 올렸습니다. 구인구직 서비스의 지도 표시는 30초에서 2초로, 모의 티켓팅 서비스의 모바일 LCP는 6.46초에서 2.29초로 줄였습니다. Next.js, Flutter.";
 
 const NextHead = () => {
   const [routerChange, setRouterChange] = useState(false);

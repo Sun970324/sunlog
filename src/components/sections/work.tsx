@@ -152,9 +152,20 @@ export default function Work({ selected, onSelect }: Props) {
                 {current.problemTitle}
               </p>
 
-              <div className='mt-4 flex flex-wrap items-baseline gap-2.5'>
-                <CaseNumber number={highlight} className='text-[28px] md:text-[32px]' />
-                <span className='text-[14px] text-muted'>{highlight.label}</span>
+              <div className='mt-4 flex flex-wrap items-end gap-x-7 gap-y-3'>
+                <div className='flex flex-wrap items-baseline gap-2.5'>
+                  <CaseNumber number={highlight} className='text-[28px] md:text-[32px]' />
+                  <span className='text-[14px] text-muted'>{highlight.label}</span>
+                </div>
+                {current.subHighlights?.map(index => {
+                  const number = current.numbers[index];
+                  return (
+                    <div key={number.label} className='flex flex-col gap-0.5'>
+                      <CaseNumber number={number} className='text-[20px] md:text-[22px]' />
+                      <span className='text-[13px] text-muted'>{number.label}</span>
+                    </div>
+                  );
+                })}
               </div>
 
               <dl className='mt-5 grid gap-x-3.5 gap-y-1 text-[15px] leading-[1.7] md:grid-cols-[40px_minmax(0,1fr)] md:gap-y-2.5'>
@@ -165,6 +176,23 @@ export default function Work({ selected, onSelect }: Props) {
                   </div>
                 ))}
               </dl>
+
+              {current.moreCases && (
+                <div className='mt-5'>
+                  <p className='m-0 text-[13px] font-semibold text-muted'>이 프로젝트의 다른 사례</p>
+                  <ul className='m-0 mt-2 flex list-none flex-col gap-1.5 p-0 text-[14px] leading-[1.6]'>
+                    {current.moreCases.slice(0, 3).map(more => (
+                      <li
+                        key={more.problemTitle}
+                        className='grid grid-cols-[76px_minmax(0,1fr)] gap-2.5'
+                      >
+                        <span className='pt-px text-[12px] text-muted'>{more.topic}</span>
+                        <span>{more.problemTitle}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               <div className='mt-6 flex flex-col gap-3 border-t border-line pt-4 md:flex-row md:flex-wrap md:items-center md:gap-x-4'>
                 <div className='min-w-0 md:flex-1'>

@@ -169,9 +169,16 @@ export default function WorkDetail({ id }: Props) {
               key={more.problemTitle}
               className='flex flex-col gap-8 border-t border-line pt-10'
             >
-              <h2 className='m-0 text-[18px] font-medium leading-[1.55] md:text-[20px]'>
-                {more.problemTitle}
-              </h2>
+              <div className='flex flex-col gap-2'>
+                {more.topic && (
+                  <p className='m-0 self-start rounded-full border border-line bg-subtle px-2.5 py-0.5 text-[12px] text-muted'>
+                    {more.topic}
+                  </p>
+                )}
+                <h2 className='m-0 text-[18px] font-medium leading-[1.55] md:text-[20px]'>
+                  {more.problemTitle}
+                </h2>
+              </div>
               {more.numbers.length > 0 && (
                 <div className='flex flex-wrap gap-x-8 gap-y-5'>
                   {more.numbers.map(number => (
@@ -201,6 +208,17 @@ export default function WorkDetail({ id }: Props) {
               </div>
             </section>
           ))}
+
+          {caseStudy.extras && (
+            <section className='flex flex-col gap-4 border-t border-line pt-10'>
+              <h2 className='m-0 text-[18px] font-medium md:text-[20px]'>그 밖에</h2>
+              <ul className='m-0 flex max-w-[65ch] flex-col gap-2.5 pl-5 text-[16px] leading-[1.8]'>
+                {caseStudy.extras.map(extra => (
+                  <li key={extra}>{extra}</li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           <ScreenshotGrid
             images={caseStudy.images}
