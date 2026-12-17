@@ -64,198 +64,6 @@ const HIGHSLEEP_STOPS = '#99AAFF 0%, #8C9FFD 19%, #5244C0 45%, #251C66 74%, #000
 
 export const caseStudies: CaseStudy[] = [
   {
-    id: 'highsleep',
-    name: 'HighSleep',
-    year: '2023 ~ 2024',
-    problemTitle: '수면 음악 반복 재생 때마다 1초씩 소리 공백',
-    org: '올케어디엑스',
-    period: '2023.08 ~ 2024.03',
-    role: '앱 풀스택 개발, 양대 스토어 출시',
-    stack: ['Flutter', 'Firebase'],
-    numbers: [
-      { value: '2', label: '출시한 스토어' },
-      { before: '1s', value: '0', label: '반복 재생 끊김' },
-    ],
-    highlight: 1,
-    brief: {
-      problem:
-        '반복 재생되는 수면 음악이 처음으로 돌아갈 때 1초쯤 소리가 비었고, 자는 중에 소리가 갑자기 끊기면 깰 수 있어 없애야 했습니다.',
-      decision: '음원을 트랙 세 개로 나누고 ViewModel 하나가 세 트랙을 같이 제어하게 묶었습니다.',
-      result: '재생 공백이 없어졌고 iOS와 Android 심사를 모두 통과했습니다.',
-    },
-    summary:
-      '숙면 유도 헬스케어 앱입니다. 음악 프로듀서와 함께 앱과 음원을 서로 맞춰 가며 만들었습니다. 음원 끝에 3초를 비워 달라는 요구는 제가, 멜로디와 자연음, 주파수를 동시에 재생해 달라는 요구는 프로듀서가 내는 식이었습니다. 기획자, 디자이너와 함께 Flutter 코드베이스 하나로 iOS와 Android를 같이 출시했습니다.',
-    problem:
-      '수면 음악은 자는 동안 계속 반복 재생되는데, 음원이 끝나고 처음으로 돌아갈 때 1초쯤 소리가 비었습니다. 자는 중에 소리가 갑자기 끊기면 깰 수 있어서 이 공백을 없애는 게 중요했습니다. App Store는 개인정보 정책 문제로 심사를 반려했습니다.',
-    decision:
-      '멜로디와 자연음, 수면 주파수를 트랙 세 개로 나눠서 멜로디가 끝나도 자연음은 계속 흐르게 했습니다. 그런데 오디오 인스턴스 세 개가 따로 놀아서 재생과 정지에 딜레이가 생겼습니다. ViewModel 하나가 세 개를 같이 관리하도록 묶었습니다. 회원과 음원, 좋아요 데이터는 Firebase Auth, Firestore, Storage, Cloud Functions로 설계했고 로그인은 Google, Apple, 카카오 소셜 로그인으로 연동했습니다. 음원을 올리고 태그를 다는 관리자 웹과 회사 홈페이지는 Next.js로 만들었습니다. 반려는 회원 탈퇴 기능을 만들고 약관을 앱 안에서 볼 수 있게 해서 해결했습니다.',
-    result:
-      '반복 재생할 때 끊기는 부분이 없어졌고 트랙마다 음량을 조절해 취향대로 조합할 수 있게 됐습니다. iOS와 Android 심사를 모두 통과해 출시했습니다.',
-    moreCases: [
-      {
-        topic: '재생',
-        problemTitle: '곡을 넘길 때마다 수면 주파수까지 처음부터 다시 재생',
-        numbers: [],
-        problem:
-          '곡을 넘기면 멜로디와 자연음만 바뀌면 되는데, 곡과 상관없는 수면 주파수 트랙까지 처음부터 다시 재생됐습니다.',
-        decision:
-          '곡을 넘길 때마다 플레이어 세 개 모두 setUrl로 음원을 다시 불러오고 볼륨과 반복 모드를 다시 설정하고 있었습니다. setUrl을 부르면 재생 위치가 0으로 돌아갑니다. 그래서 첫 초기화 여부로 나눠, 그 뒤 곡 전환에서는 멜로디와 자연음의 URL만 바꾸고 수면 주파수 플레이어는 잠깐 멈췄다가 이어서 재생하게 했습니다.',
-        result:
-          '곡을 넘겨도 수면 주파수가 처음으로 돌아가지 않고 이어서 재생되고, 전환할 때마다 같은 수면 주파수 파일을 다시 받던 요청도 없어졌습니다.',
-      },
-    ],
-    images: [
-      '/assets/projects/highsleep/highsleep-2.jpg',
-      '/assets/projects/highsleep/highsleep-3.jpg',
-      '/assets/projects/highsleep/highsleep-4.jpg',
-      '/assets/projects/highsleep/highsleep-5.jpg',
-      '/assets/projects/highsleep/highsleep-6.jpg',
-      '/assets/projects/highsleep/highsleep-7.jpg',
-    ],
-    wide: false,
-    logo: '/assets/projects/highsleep/highsleep-logo.svg',
-    tile: '#111116',
-    band: `linear-gradient(90deg, ${HIGHSLEEP_STOPS})`,
-    iconFull: true,
-  },
-  {
-    id: 'go2work',
-    name: '출근하자',
-    year: '2022 ~ 2023',
-    problemTitle: '검색 조건을 바꿀 때마다 지도가 30초 가까이 멈춤',
-    org: '(주)드림픽셀',
-    period: '2022.10 ~ 2023.08',
-    role: '프론트엔드, 백엔드, 배포',
-    stack: ['Next.js', 'GraphQL', 'Node.js'],
-    numbers: [
-      { before: '30s', value: '2s', label: '지도 표시 시간' },
-      { before: '50MB', value: '5MB', label: 'API 응답 크기' },
-    ],
-    highlight: 0,
-    brief: {
-      problem:
-        '검색 조건을 바꿀 때마다 마커 수백 개를 다시 그려 지도가 뜨기까지 30초가 걸렸고, 쓰지 않는 필드까지 내려와 응답이 50MB였습니다.',
-      decision:
-        '공식 MarkerClusterer가 있는 카카오맵으로 바꾸고, 마커를 묶는 것만으로는 부족해 쿼리에서 불필요한 필드 140줄을 지우고 조회 범위를 제한했습니다.',
-      result: '지도 표시가 30초에서 2초로, 응답이 50MB에서 5MB로 줄었습니다.',
-    },
-    summary:
-      '위치기반 구인구직 플랫폼입니다. 경력 없는 신입으로 입사했는데 회사에 개발자가 없어 운영 중이던 웹과 앱을 그대로 인수받았고, 처음 접한 GraphQL과 Apollo, Prisma를 공부해 3주 만에 수정 작업을 시작했습니다. 대표, 디자이너와 서비스 방향과 UX 개선안을 이야기하고 구현해서 보여준 다음 다시 다듬는 식으로 일했습니다. 입사했을 때 지도가 뜨기까지 30초 가까이 걸렸는데, 원인을 찾는 것부터 고치는 것까지 제가 맡았습니다.',
-    problem:
-      '검색 조건을 바꿀 때마다 수백 개의 마커를 전부 다시 그려서 그동안 지도가 멈췄습니다. 마커를 찍는 데 쓰지도 않는 기업 이미지와 재무 정보까지 같이 내려오느라 GraphQL 응답이 50MB였습니다.',
-    decision:
-      '네이버 지도를 카카오맵으로 바꿨습니다. 공식 MarkerClusterer가 있어서 클러스터링을 직접 만들지 않아도 됐기 때문입니다. 그런데 마커를 묶어도 공고가 많은 지역은 여전히 느렸고, 응답 항목을 줄이고 검색 반경을 좁히자 이번에는 넓은 지역 검색에서 서버 오류가 났습니다. 마커를 묶는 것만으로는 부족하고 받아 오는 데이터 크기와 조회 범위까지 줄여야 한다고 판단했습니다. 그래서 지도 쿼리에서 화면에 쓰지 않는 기업 이미지, 담당자, 회사 소개 등 필드 140줄을 지우고, 공고가 4,500건을 넘으면 나눠서 동시에 조회하고, 25km보다 넓은 반경은 유료 공고만 조회하고, 지도 최대 축소 범위를 64km로 제한했습니다. 넓은 반경을 유료 공고로 한정한 것은 지도 속도와 유료 공고 노출 사이에서 조회 범위를 정한 결정이었습니다. 직무 3단계 트리 자동완성은 서버를 부르지 않고 이미 받아 둔 데이터를 메모리에서 걸러내도록 다시 만들었습니다.',
-    result:
-      '지도가 뜨기까지 30초 걸리던 것이 2초로, API 응답이 50MB에서 5MB로 줄었습니다. 필터를 바꿀 때마다 화면이 멈추던 것도 없어졌습니다.',
-    moreCases: [
-      {
-        topic: '성능',
-        problemTitle: '기업정보 페이지가 쿼리 4개를 모두 기다린 뒤에야 응답',
-        numbers: [],
-        problem:
-          '기업정보 페이지는 getServerSideProps에서 기업정보, 재무, 국민연금 인원, 업종 평균 연봉 쿼리 4개를 차례로 await 한 뒤에야 HTML을 내려줬습니다.',
-        decision:
-          '기본 기업정보만 SSR에 남기고, 무거운 재무, 국민연금 인원, 업종 평균 연봉은 Apollo useQuery와 useLazyQuery로 옮겨 브라우저에서 받게 했습니다. 업종 평균 연봉은 인원 데이터를 받은 뒤 이어서 부르고, 섹션마다 로딩 표시를 붙였습니다.',
-        result:
-          '기본 정보를 먼저 보여 주고 무거운 데이터는 섹션별로 채우는 구조가 됐고, HTML 응답 전에 기다리는 쿼리가 4개에서 1개로 줄었습니다.',
-      },
-      {
-        topic: '보안',
-        problemTitle: '가입 보상 이벤트에서 자동 프로그램으로 계정을 대량 생성',
-        numbers: [{ before: '50%', value: '1%', label: '이벤트 기간 중복 가입 비율' }],
-        problem:
-          '회원가입 보상 이벤트를 열자 자동 프로그램으로 계정을 대량으로 만들어 보상을 받아 가는 어뷰징이 생겼고, 이벤트 기간 신규 가입의 절반이 중복 가입이었습니다.',
-        decision: '회원가입 화면에 reCAPTCHA v2를 도입해 사람이 직접 가입하는지 확인하게 했습니다.',
-        result: '이벤트 기간 신규 가입 중 중복 가입 비율이 50%에서 1%로 줄었습니다.',
-      },
-    ],
-    images: [
-      '/assets/projects/go2work/go2work-1.png',
-      '/assets/projects/go2work/go2work-2.png',
-      '/assets/projects/go2work/go2work-3.png',
-      '/assets/projects/go2work/go2work-4.png',
-    ],
-    extraGallery: {
-      title: '모바일 앱',
-      images: [
-        '/assets/projects/go2work/go2work-5.png',
-        '/assets/projects/go2work/go2work-6.png',
-        '/assets/projects/go2work/go2work-7.png',
-      ],
-      wide: false,
-    },
-    wide: true,
-    logo: '/assets/projects/go2work/go2work-logo.png',
-    tile: '#0e2bb9',
-    band: '#0e2bb9',
-    iconFull: true,
-  },
-  {
-    id: 'kkulkkuk',
-    name: '꿀꺽',
-    year: '2026',
-    problemTitle: '화면 조작을 최소화해도 고령 환자의 앱 적응에 오랜 시간 소요',
-    org: '2인 팀 프로젝트',
-    period: '2026.04 ~ 2026.11',
-    role: '기획 참여, 개발 전체 (앱, 통화 파이프라인, 관리자 웹)',
-    stack: ['Flutter', 'LiveKit', 'Supabase'],
-    numbers: [
-      { value: '대상', label: 'ICT 이노베이션 스퀘어 (2026.09)' },
-      { value: '우수상', label: 'TECH DISCOVERY 실험실 창업 경진대회 (2026.11)' },
-      { before: '15s', value: '0s', label: '전화를 받은 뒤 음원까지 무음' },
-    ],
-    highlight: 1,
-    brief: {
-      problem:
-        '화면 조작을 최대한 줄인 MVP에서도 고령 환자가 적응하는 데 오래 걸려, 직접 조작해야 하는 구조 자체가 진입 장벽이었습니다.',
-      decision:
-        '진입 방식을 화면 조작에서 전화 수신으로 바꿔, 정해진 시각에 서버가 전화를 걸고 통화 안에서 재활 음원을 재생하고 환자 목소리를 녹음하게 했습니다.',
-      result:
-        '받기만 하면 재활이 시작되는 통화 파이프라인을 완성했고, 받은 뒤 최대 15초이던 무음을 0초로 줄였습니다. ICT 이노베이션 스퀘어 개별역량강화 대상과 TECH DISCOVERY 실험실 창업 경진대회 우수상을 받았습니다.',
-    },
-    summary:
-      '삼킴장애(연하장애) 환자가 집에서 혼자 재활을 이어가도록 돕는 음악 기반 재활 서비스입니다. 국립재활원 연하곤란 환자 대상 디지털 재활 연구에서 퇴원 뒤 재활이 끊기는 공백을 보고 시작했고, 환자는 걸려온 전화를 받기만 하면 별도 조작 없이 세션이 시작됩니다. 두 명이 함께 진행했습니다. 기획과 사업계획서, 발표에 함께 참여했고, 개발은 환자 앱부터 통화 파이프라인, 치료사용 관리자 웹까지 모두 제가 맡았습니다. 앱 중심이던 구조를 전화 기반으로 바꾸는 설계도 제가 했습니다.',
-    problem:
-      '첫 버전은 환자가 앱을 열고 세션을 골라 음원을 들으며 따라 하는 구조였습니다. 화면 조작을 최대한 줄였는데도 고령, 뇌졸중 환자가 적응하는 데 오래 걸렸고, 버튼이나 단계를 줄이는 것으로는 "환자가 스스로 앱을 열어야 한다"는 전제가 남았습니다. 구조를 바꾼 뒤에도 통화 품질 문제가 남았습니다. 무료 플랜에서는 통화가 없을 때 음원을 트는 Agent 서버가 꺼져 있다가 깨어나는 데 10~20초가 걸렸고, 그 사이 벨이 먼저 울려 환자가 받으면 무음이 흘렀습니다. Agent가 환자 마이크가 올라오기를 기다린 뒤에 음원을 재생해서 여기서도 최대 15초 무음이 생겼습니다. 환자가 통화 중간에 먼저 끊으면 녹음도 기록도 남지 않아 치료사 쪽에서는 그 통화가 없었던 것처럼 보였습니다.',
-    decision:
-      '진입 방식을 화면 조작에서 전화 수신으로 바꿨습니다. pg_cron이 1분마다 Edge Function을 불러 예정 시각이 된 환자를 고르고, LiveKit 방을 만들어 통화 Agent를 호출한 뒤 Android는 FCM, iOS는 APNs VoIP 푸시로 벨을 울립니다. 앱이 꺼져 있어도 OS 통화 화면이 뜨도록 iOS는 PushKit을 받는 즉시 CallKit에 신고하게 만들었습니다. 같은 시간대에 전화가 두 번 걸리지 않게 부분 유니크 인덱스로 차단했고, 못 받으면 5분 간격으로 두 번 더 겁니다. 실제 전화(PSTN) 대신 앱 안 VoIP를 고른 것은 비용과 구현 속도, 그리고 전화번호를 따로 모으지 않아도 되기 때문입니다. 통화는 처음에 직접 구현한 P2P였는데, 서버의 Agent가 통화에 참가자로 들어갈 수 없고 TURN 중계와 재접속 처리도 없어 LiveKit으로 교체했습니다. 무음 문제는 Agent가 방에 들어온 것을 확인한 뒤에만 벨을 울리고, 마이크를 기다리지 않고 받는 즉시 음원을 재생하도록 수정했습니다. 기록 유실은 재생을 중간에 끊을 때 ffmpeg 프로세스가 영영 끝나지 않던 것이 원인이어서, 남은 파이프를 비우면서 종료하도록 수정하고 녹음 업로드에 제한 시간을 뒀습니다.',
-    result:
-      '환자는 전화를 받기만 하면 재활이 시작되고 끝나면 통화가 자동으로 끊깁니다. 받은 뒤 음원이 나오기까지 걸리던 무음은 최대 15초에서 0초로 줄었고, 끝까지 받은 통화, 중간에 끊은 통화, 부재중 세 경우 모두 기록이 남는 것을 실제 LiveKit과 Supabase로 확인했습니다. 2026년 9월 ICT 이노베이션 스퀘어 개별역량강화에서 대상을, 11월 TECH DISCOVERY 실험실 창업 경진대회에서 우수상을 받았습니다.',
-    moreCases: [
-      {
-        topic: '통화',
-        problemTitle: 'iOS에서 재발신 전화가 받기 버튼 없이 끊김',
-        numbers: [],
-        problem:
-          '3일간 테스트 통화 기록을 보니 받은 통화는 전부 1회차였고, 재발신으로 넘어간 5건은 모두 부재중이었습니다. 재현해 보니 재발신 때 벨이 1초 울리고 받기 버튼 없이 끊겼습니다.',
-        decision:
-          '푸시에 담는 통화 ID를 세션 ID로 고정해 쓴 것이 원인이었습니다. iOS는 이 값을 CallKit 전화 ID로 쓰는데, 이미 끝난 ID로 다시 신고하면 곧바로 정리합니다. 시도마다 새 UUID를 벨 ID로 쓰고 LiveKit 방 이름에도 시도 번호를 붙여 닫히는 중인 방을 다시 받지 않게 했습니다. Agent에는 세션 ID를 그대로 넘겨 결과가 맞는 기록에 남도록 했습니다.',
-        result:
-          '통화 ID만 새로 바꾸자 재발신 벨이 정상으로 울렸고, 같은 통화에 두 번 걸어 시도마다 방과 벨 ID가 달라지는 것을 로그로 확인했습니다.',
-      },
-    ],
-    images: [
-      '/assets/projects/kkul/kkul-1.png',
-      '/assets/projects/kkul/kkul-2.png',
-      '/assets/projects/kkul/kkul-3.png',
-      '/assets/projects/kkul/kkul-4.jpg',
-    ],
-    extraGallery: {
-      title: '치료사용 관리자 웹',
-      images: [
-        '/assets/projects/kkul/kkulkkeok_admin_01_dashboard.png',
-        '/assets/projects/kkul/kkulkkeok_admin_05_patient_adherence.png',
-        '/assets/projects/kkul/kkulkkeok_admin_04_patient_detail.png',
-      ],
-      wide: true,
-    },
-    wide: false,
-    logo: '/assets/projects/kkul/kkul-logo-blue.png',
-    tile: '#0050e0',
-    band: '#0050e0',
-    iconFull: true,
-  },
-  {
     id: 'sudoku',
     name: '스도쿠 리그',
     year: '2026',
@@ -409,54 +217,6 @@ export const caseStudies: CaseStudy[] = [
     logo: '/assets/projects/sudoku/sudoku-logo.png',
     tile: '#021e4e',
     band: '#f2c14e',
-    iconFull: true,
-  },
-  {
-    id: 'ticketrun',
-    name: '티켓런',
-    year: '2026',
-    problemTitle: '휴대폰에서 첫 화면이 보이기까지 6.46초',
-    org: '2인 팀 프로젝트',
-    period: '2026.10 ~ 2026.11',
-    role: '홈 화면, 실전 연습 모드, 시뮬레이션 규칙 설계',
-    stack: ['React', 'TypeScript', 'Zustand'],
-    numbers: [
-      { before: '6.46s', value: '2.29s', label: '모바일 LCP (Lighthouse)' },
-      { before: '73', value: '94', label: '모바일 성능 점수' },
-      { before: '650KB', value: '51KB', label: '첫 화면 이미지' },
-    ],
-    highlight: 0,
-    brief: {
-      problem:
-        'Lighthouse 모바일 기준(느린 4G, CPU 4배 감속)에서 첫 화면 주요 내용이 보이기까지 6.46초가 걸렸습니다. PC는 1.21초라 휴대폰에서만 늦었습니다.',
-      decision:
-        '코드 분할로 처음 받는 JS를 줄였지만 LCP는 9%만 줄어, 다시 측정해 이미지로 옮겨간 병목을 찾아 썸네일과 큰 이미지를 함께 줄였습니다.',
-      result: '모바일 LCP가 6.46초에서 2.29초로, 성능 점수가 73점에서 94점으로 올랐습니다.',
-    },
-    summary:
-      '모의 티켓팅 연습 웹 서비스입니다. 예매 오픈 카운트다운부터 대기열, 보안문자, 좌석 선택까지 실제 예매 과정을 거치고 구간별 기록을 결과로 보여 줍니다. 두 명이 함께 만들었고, 저는 홈 화면과 실전 연습 모드(예매 오픈 카운트다운, 대기열, 좌석 선택, 결과)를 맡았습니다.',
-    problem:
-      'Lighthouse 모바일 기준(느린 4G, CPU 4배 감속)으로 측정하니 성능 점수 73점, 첫 화면 주요 내용이 보이기까지(LCP) 6.46초였습니다. PC는 1.21초라 휴대폰에서만 늦었습니다.',
-    decision:
-      '먼저 화면별로 코드를 나눠 받게 해(코드 분할) 처음 받는 JS를 287KB에서 154KB로 줄였습니다. 그런데 LCP는 9%만 줄었습니다. 같은 조건으로 다시 측정해 보니 72×96 크기로 보여 주는 작은 썸네일 3장을 원본 그대로(650KB) 받으면서 첫 화면의 큰 포스터 이미지가 늦게 도착하고 있었습니다. JS를 줄이자 느린 원인이 이미지로 옮겨간 것이라 둘 다 필요하다고 판단했습니다. 그래서 코드 분할은 유지하고 썸네일은 실제 보이는 크기(3~7KB)로, 큰 이미지는 webp(37KB)로 교체했습니다.',
-    result:
-      '모바일 LCP가 6.46초에서 2.29초로, 성능 점수가 73점에서 94점으로 올랐고 첫 화면 이미지는 650KB에서 51KB로 줄었습니다.',
-    extras: [
-      '예매 반응 시간이 대기 순번과 매진 좌석 수로 이어지는 시뮬레이션 규칙을 설계하고 테스트 14개로 검증했습니다.',
-      '팀원이 만든 좌석 지도를 재사용하고 직접 만든 564줄 확대 지도는 버려 중복 작업을 없앴습니다.',
-    ],
-    images: [
-      '/assets/projects/ticketrun/ticketrun-1.png',
-      '/assets/projects/ticketrun/ticketrun-2.png',
-      '/assets/projects/ticketrun/ticketrun-3.png',
-      '/assets/projects/ticketrun/ticketrun-4.png',
-      '/assets/projects/ticketrun/ticketrun-5.png',
-      '/assets/projects/ticketrun/ticketrun-6.png',
-    ],
-    wide: true,
-    logo: '/assets/projects/ticketrun/ticketrun-logo.png',
-    tile: '#ffffff',
-    band: '#6d28d9',
     iconFull: true,
   },
   {
@@ -614,6 +374,246 @@ export const caseStudies: CaseStudy[] = [
     band: '#13795b',
     iconFull: true,
   },
+  {
+    id: 'kkulkkuk',
+    name: '꿀꺽',
+    year: '2026',
+    problemTitle: '화면 조작을 최소화해도 고령 환자의 앱 적응에 오랜 시간 소요',
+    org: '2인 팀 프로젝트',
+    period: '2026.04 ~ 2026.11',
+    role: '기획 참여, 개발 전체 (앱, 통화 파이프라인, 관리자 웹)',
+    stack: ['Flutter', 'LiveKit', 'Supabase'],
+    numbers: [
+      { value: '대상', label: 'ICT 이노베이션 스퀘어 (2026.09)' },
+      { value: '우수상', label: 'TECH DISCOVERY 실험실 창업 경진대회 (2026.11)' },
+      { before: '15s', value: '0s', label: '전화를 받은 뒤 음원까지 무음' },
+    ],
+    highlight: 1,
+    brief: {
+      problem:
+        '화면 조작을 최대한 줄인 MVP에서도 고령 환자가 적응하는 데 오래 걸려, 직접 조작해야 하는 구조 자체가 진입 장벽이었습니다.',
+      decision:
+        '진입 방식을 화면 조작에서 전화 수신으로 바꿔, 정해진 시각에 서버가 전화를 걸고 통화 안에서 재활 음원을 재생하고 환자 목소리를 녹음하게 했습니다.',
+      result:
+        '받기만 하면 재활이 시작되는 통화 파이프라인을 완성했고, 받은 뒤 최대 15초이던 무음을 0초로 줄였습니다. ICT 이노베이션 스퀘어 개별역량강화 대상과 TECH DISCOVERY 실험실 창업 경진대회 우수상을 받았습니다.',
+    },
+    summary:
+      '삼킴장애(연하장애) 환자가 집에서 혼자 재활을 이어가도록 돕는 음악 기반 재활 서비스입니다. 국립재활원 연하곤란 환자 대상 디지털 재활 연구에서 퇴원 뒤 재활이 끊기는 공백을 보고 시작했고, 환자는 걸려온 전화를 받기만 하면 별도 조작 없이 세션이 시작됩니다. 두 명이 함께 진행했습니다. 기획과 사업계획서, 발표에 함께 참여했고, 개발은 환자 앱부터 통화 파이프라인, 치료사용 관리자 웹까지 모두 제가 맡았습니다. 앱 중심이던 구조를 전화 기반으로 바꾸는 설계도 제가 했습니다.',
+    problem:
+      '첫 버전은 환자가 앱을 열고 세션을 골라 음원을 들으며 따라 하는 구조였습니다. 화면 조작을 최대한 줄였는데도 고령, 뇌졸중 환자가 적응하는 데 오래 걸렸고, 버튼이나 단계를 줄이는 것으로는 "환자가 스스로 앱을 열어야 한다"는 전제가 남았습니다. 구조를 바꾼 뒤에도 통화 품질 문제가 남았습니다. 무료 플랜에서는 통화가 없을 때 음원을 트는 Agent 서버가 꺼져 있다가 깨어나는 데 10~20초가 걸렸고, 그 사이 벨이 먼저 울려 환자가 받으면 무음이 흘렀습니다. Agent가 환자 마이크가 올라오기를 기다린 뒤에 음원을 재생해서 여기서도 최대 15초 무음이 생겼습니다. 환자가 통화 중간에 먼저 끊으면 녹음도 기록도 남지 않아 치료사 쪽에서는 그 통화가 없었던 것처럼 보였습니다.',
+    decision:
+      '진입 방식을 화면 조작에서 전화 수신으로 바꿨습니다. pg_cron이 1분마다 Edge Function을 불러 예정 시각이 된 환자를 고르고, LiveKit 방을 만들어 통화 Agent를 호출한 뒤 Android는 FCM, iOS는 APNs VoIP 푸시로 벨을 울립니다. 앱이 꺼져 있어도 OS 통화 화면이 뜨도록 iOS는 PushKit을 받는 즉시 CallKit에 신고하게 만들었습니다. 같은 시간대에 전화가 두 번 걸리지 않게 부분 유니크 인덱스로 차단했고, 못 받으면 5분 간격으로 두 번 더 겁니다. 실제 전화(PSTN) 대신 앱 안 VoIP를 고른 것은 비용과 구현 속도, 그리고 전화번호를 따로 모으지 않아도 되기 때문입니다. 통화는 처음에 직접 구현한 P2P였는데, 서버의 Agent가 통화에 참가자로 들어갈 수 없고 TURN 중계와 재접속 처리도 없어 LiveKit으로 교체했습니다. 무음 문제는 Agent가 방에 들어온 것을 확인한 뒤에만 벨을 울리고, 마이크를 기다리지 않고 받는 즉시 음원을 재생하도록 수정했습니다. 기록 유실은 재생을 중간에 끊을 때 ffmpeg 프로세스가 영영 끝나지 않던 것이 원인이어서, 남은 파이프를 비우면서 종료하도록 수정하고 녹음 업로드에 제한 시간을 뒀습니다.',
+    result:
+      '환자는 전화를 받기만 하면 재활이 시작되고 끝나면 통화가 자동으로 끊깁니다. 받은 뒤 음원이 나오기까지 걸리던 무음은 최대 15초에서 0초로 줄었고, 끝까지 받은 통화, 중간에 끊은 통화, 부재중 세 경우 모두 기록이 남는 것을 실제 LiveKit과 Supabase로 확인했습니다. 2026년 9월 ICT 이노베이션 스퀘어 개별역량강화에서 대상을, 11월 TECH DISCOVERY 실험실 창업 경진대회에서 우수상을 받았습니다.',
+    moreCases: [
+      {
+        topic: '통화',
+        problemTitle: 'iOS에서 재발신 전화가 받기 버튼 없이 끊김',
+        numbers: [],
+        problem:
+          '3일간 테스트 통화 기록을 보니 받은 통화는 전부 1회차였고, 재발신으로 넘어간 5건은 모두 부재중이었습니다. 재현해 보니 재발신 때 벨이 1초 울리고 받기 버튼 없이 끊겼습니다.',
+        decision:
+          '푸시에 담는 통화 ID를 세션 ID로 고정해 쓴 것이 원인이었습니다. iOS는 이 값을 CallKit 전화 ID로 쓰는데, 이미 끝난 ID로 다시 신고하면 곧바로 정리합니다. 시도마다 새 UUID를 벨 ID로 쓰고 LiveKit 방 이름에도 시도 번호를 붙여 닫히는 중인 방을 다시 받지 않게 했습니다. Agent에는 세션 ID를 그대로 넘겨 결과가 맞는 기록에 남도록 했습니다.',
+        result:
+          '통화 ID만 새로 바꾸자 재발신 벨이 정상으로 울렸고, 같은 통화에 두 번 걸어 시도마다 방과 벨 ID가 달라지는 것을 로그로 확인했습니다.',
+      },
+    ],
+    images: [
+      '/assets/projects/kkul/kkul-1.png',
+      '/assets/projects/kkul/kkul-2.png',
+      '/assets/projects/kkul/kkul-3.png',
+      '/assets/projects/kkul/kkul-4.jpg',
+    ],
+    extraGallery: {
+      title: '치료사용 관리자 웹',
+      images: [
+        '/assets/projects/kkul/kkulkkeok_admin_01_dashboard.png',
+        '/assets/projects/kkul/kkulkkeok_admin_05_patient_adherence.png',
+        '/assets/projects/kkul/kkulkkeok_admin_04_patient_detail.png',
+      ],
+      wide: true,
+    },
+    wide: false,
+    logo: '/assets/projects/kkul/kkul-logo-blue.png',
+    tile: '#0050e0',
+    band: '#0050e0',
+    iconFull: true,
+  },
+  {
+    id: 'go2work',
+    name: '출근하자',
+    year: '2022 ~ 2023',
+    problemTitle: '검색 조건을 바꿀 때마다 지도가 30초 가까이 멈춤',
+    org: '(주)드림픽셀',
+    period: '2022.10 ~ 2023.08',
+    role: '프론트엔드, 백엔드, 배포',
+    stack: ['Next.js', 'GraphQL', 'Node.js'],
+    numbers: [
+      { before: '30s', value: '2s', label: '지도 표시 시간' },
+      { before: '50MB', value: '5MB', label: 'API 응답 크기' },
+    ],
+    highlight: 0,
+    brief: {
+      problem:
+        '검색 조건을 바꿀 때마다 마커 수백 개를 다시 그려 지도가 뜨기까지 30초가 걸렸고, 쓰지 않는 필드까지 내려와 응답이 50MB였습니다.',
+      decision:
+        '공식 MarkerClusterer가 있는 카카오맵으로 바꾸고, 마커를 묶는 것만으로는 부족해 쿼리에서 불필요한 필드 140줄을 지우고 조회 범위를 제한했습니다.',
+      result: '지도 표시가 30초에서 2초로, 응답이 50MB에서 5MB로 줄었습니다.',
+    },
+    summary:
+      '위치기반 구인구직 플랫폼입니다. 경력 없는 신입으로 입사했는데 회사에 개발자가 없어 운영 중이던 웹과 앱을 그대로 인수받았고, 처음 접한 GraphQL과 Apollo, Prisma를 공부해 3주 만에 수정 작업을 시작했습니다. 대표, 디자이너와 서비스 방향과 UX 개선안을 이야기하고 구현해서 보여준 다음 다시 다듬는 식으로 일했습니다. 입사했을 때 지도가 뜨기까지 30초 가까이 걸렸는데, 원인을 찾는 것부터 고치는 것까지 제가 맡았습니다.',
+    problem:
+      '검색 조건을 바꿀 때마다 수백 개의 마커를 전부 다시 그려서 그동안 지도가 멈췄습니다. 마커를 찍는 데 쓰지도 않는 기업 이미지와 재무 정보까지 같이 내려오느라 GraphQL 응답이 50MB였습니다.',
+    decision:
+      '네이버 지도를 카카오맵으로 바꿨습니다. 공식 MarkerClusterer가 있어서 클러스터링을 직접 만들지 않아도 됐기 때문입니다. 그런데 마커를 묶어도 공고가 많은 지역은 여전히 느렸고, 응답 항목을 줄이고 검색 반경을 좁히자 이번에는 넓은 지역 검색에서 서버 오류가 났습니다. 마커를 묶는 것만으로는 부족하고 받아 오는 데이터 크기와 조회 범위까지 줄여야 한다고 판단했습니다. 그래서 지도 쿼리에서 화면에 쓰지 않는 기업 이미지, 담당자, 회사 소개 등 필드 140줄을 지우고, 공고가 4,500건을 넘으면 나눠서 동시에 조회하고, 25km보다 넓은 반경은 유료 공고만 조회하고, 지도 최대 축소 범위를 64km로 제한했습니다. 넓은 반경을 유료 공고로 한정한 것은 지도 속도와 유료 공고 노출 사이에서 조회 범위를 정한 결정이었습니다. 직무 3단계 트리 자동완성은 서버를 부르지 않고 이미 받아 둔 데이터를 메모리에서 걸러내도록 다시 만들었습니다.',
+    result:
+      '지도가 뜨기까지 30초 걸리던 것이 2초로, API 응답이 50MB에서 5MB로 줄었습니다. 필터를 바꿀 때마다 화면이 멈추던 것도 없어졌습니다.',
+    moreCases: [
+      {
+        topic: '성능',
+        problemTitle: '기업정보 페이지가 쿼리 4개를 모두 기다린 뒤에야 응답',
+        numbers: [],
+        problem:
+          '기업정보 페이지는 getServerSideProps에서 기업정보, 재무, 국민연금 인원, 업종 평균 연봉 쿼리 4개를 차례로 await 한 뒤에야 HTML을 내려줬습니다.',
+        decision:
+          '기본 기업정보만 SSR에 남기고, 무거운 재무, 국민연금 인원, 업종 평균 연봉은 Apollo useQuery와 useLazyQuery로 옮겨 브라우저에서 받게 했습니다. 업종 평균 연봉은 인원 데이터를 받은 뒤 이어서 부르고, 섹션마다 로딩 표시를 붙였습니다.',
+        result:
+          '기본 정보를 먼저 보여 주고 무거운 데이터는 섹션별로 채우는 구조가 됐고, HTML 응답 전에 기다리는 쿼리가 4개에서 1개로 줄었습니다.',
+      },
+      {
+        topic: '보안',
+        problemTitle: '가입 보상 이벤트에서 자동 프로그램으로 계정을 대량 생성',
+        numbers: [{ before: '50%', value: '1%', label: '이벤트 기간 중복 가입 비율' }],
+        problem:
+          '회원가입 보상 이벤트를 열자 자동 프로그램으로 계정을 대량으로 만들어 보상을 받아 가는 어뷰징이 생겼고, 이벤트 기간 신규 가입의 절반이 중복 가입이었습니다.',
+        decision: '회원가입 화면에 reCAPTCHA v2를 도입해 사람이 직접 가입하는지 확인하게 했습니다.',
+        result: '이벤트 기간 신규 가입 중 중복 가입 비율이 50%에서 1%로 줄었습니다.',
+      },
+    ],
+    images: [
+      '/assets/projects/go2work/go2work-1.png',
+      '/assets/projects/go2work/go2work-2.png',
+      '/assets/projects/go2work/go2work-3.png',
+      '/assets/projects/go2work/go2work-4.png',
+    ],
+    extraGallery: {
+      title: '모바일 앱',
+      images: [
+        '/assets/projects/go2work/go2work-5.png',
+        '/assets/projects/go2work/go2work-6.png',
+        '/assets/projects/go2work/go2work-7.png',
+      ],
+      wide: false,
+    },
+    wide: true,
+    logo: '/assets/projects/go2work/go2work-logo.png',
+    tile: '#0e2bb9',
+    band: '#0e2bb9',
+    iconFull: true,
+  },
+  {
+    id: 'ticketrun',
+    name: '티켓런',
+    year: '2026',
+    problemTitle: '휴대폰에서 첫 화면이 보이기까지 6.46초',
+    org: '2인 팀 프로젝트',
+    period: '2026.10 ~ 2026.11',
+    role: '홈 화면, 실전 연습 모드, 시뮬레이션 규칙 설계',
+    stack: ['React', 'TypeScript', 'Zustand'],
+    numbers: [
+      { before: '6.46s', value: '2.29s', label: '모바일 LCP (Lighthouse)' },
+      { before: '73', value: '94', label: '모바일 성능 점수' },
+      { before: '650KB', value: '51KB', label: '첫 화면 이미지' },
+    ],
+    highlight: 0,
+    brief: {
+      problem:
+        'Lighthouse 모바일 기준(느린 4G, CPU 4배 감속)에서 첫 화면 주요 내용이 보이기까지 6.46초가 걸렸습니다. PC는 1.21초라 휴대폰에서만 늦었습니다.',
+      decision:
+        '코드 분할로 처음 받는 JS를 줄였지만 LCP는 9%만 줄어, 다시 측정해 이미지로 옮겨간 병목을 찾아 썸네일과 큰 이미지를 함께 줄였습니다.',
+      result: '모바일 LCP가 6.46초에서 2.29초로, 성능 점수가 73점에서 94점으로 올랐습니다.',
+    },
+    summary:
+      '모의 티켓팅 연습 웹 서비스입니다. 예매 오픈 카운트다운부터 대기열, 보안문자, 좌석 선택까지 실제 예매 과정을 거치고 구간별 기록을 결과로 보여 줍니다. 두 명이 함께 만들었고, 저는 홈 화면과 실전 연습 모드(예매 오픈 카운트다운, 대기열, 좌석 선택, 결과)를 맡았습니다.',
+    problem:
+      'Lighthouse 모바일 기준(느린 4G, CPU 4배 감속)으로 측정하니 성능 점수 73점, 첫 화면 주요 내용이 보이기까지(LCP) 6.46초였습니다. PC는 1.21초라 휴대폰에서만 늦었습니다.',
+    decision:
+      '먼저 화면별로 코드를 나눠 받게 해(코드 분할) 처음 받는 JS를 287KB에서 154KB로 줄였습니다. 그런데 LCP는 9%만 줄었습니다. 같은 조건으로 다시 측정해 보니 72×96 크기로 보여 주는 작은 썸네일 3장을 원본 그대로(650KB) 받으면서 첫 화면의 큰 포스터 이미지가 늦게 도착하고 있었습니다. JS를 줄이자 느린 원인이 이미지로 옮겨간 것이라 둘 다 필요하다고 판단했습니다. 그래서 코드 분할은 유지하고 썸네일은 실제 보이는 크기(3~7KB)로, 큰 이미지는 webp(37KB)로 교체했습니다.',
+    result:
+      '모바일 LCP가 6.46초에서 2.29초로, 성능 점수가 73점에서 94점으로 올랐고 첫 화면 이미지는 650KB에서 51KB로 줄었습니다.',
+    extras: [
+      '예매 반응 시간이 대기 순번과 매진 좌석 수로 이어지는 시뮬레이션 규칙을 설계하고 테스트 14개로 검증했습니다.',
+      '팀원이 만든 좌석 지도를 재사용하고 직접 만든 564줄 확대 지도는 버려 중복 작업을 없앴습니다.',
+    ],
+    images: [
+      '/assets/projects/ticketrun/ticketrun-1.png',
+      '/assets/projects/ticketrun/ticketrun-2.png',
+      '/assets/projects/ticketrun/ticketrun-3.png',
+      '/assets/projects/ticketrun/ticketrun-4.png',
+      '/assets/projects/ticketrun/ticketrun-5.png',
+      '/assets/projects/ticketrun/ticketrun-6.png',
+    ],
+    wide: true,
+    logo: '/assets/projects/ticketrun/ticketrun-logo.png',
+    tile: '#ffffff',
+    band: '#6d28d9',
+    iconFull: true,
+  },
+  {
+    id: 'highsleep',
+    name: 'HighSleep',
+    year: '2023 ~ 2024',
+    problemTitle: '수면 음악 반복 재생 때마다 1초씩 소리 공백',
+    org: '올케어디엑스',
+    period: '2023.08 ~ 2024.03',
+    role: '앱 풀스택 개발, 양대 스토어 출시',
+    stack: ['Flutter', 'Firebase'],
+    numbers: [
+      { value: '2', label: '출시한 스토어' },
+      { before: '1s', value: '0', label: '반복 재생 끊김' },
+    ],
+    highlight: 1,
+    brief: {
+      problem:
+        '반복 재생되는 수면 음악이 처음으로 돌아갈 때 1초쯤 소리가 비었고, 자는 중에 소리가 갑자기 끊기면 깰 수 있어 없애야 했습니다.',
+      decision: '음원을 트랙 세 개로 나누고 ViewModel 하나가 세 트랙을 같이 제어하게 묶었습니다.',
+      result: '재생 공백이 없어졌고 iOS와 Android 심사를 모두 통과했습니다.',
+    },
+    summary:
+      '숙면 유도 헬스케어 앱입니다. 음악 프로듀서와 함께 앱과 음원을 서로 맞춰 가며 만들었습니다. 음원 끝에 3초를 비워 달라는 요구는 제가, 멜로디와 자연음, 주파수를 동시에 재생해 달라는 요구는 프로듀서가 내는 식이었습니다. 기획자, 디자이너와 함께 Flutter 코드베이스 하나로 iOS와 Android를 같이 출시했습니다.',
+    problem:
+      '수면 음악은 자는 동안 계속 반복 재생되는데, 음원이 끝나고 처음으로 돌아갈 때 1초쯤 소리가 비었습니다. 자는 중에 소리가 갑자기 끊기면 깰 수 있어서 이 공백을 없애는 게 중요했습니다. App Store는 개인정보 정책 문제로 심사를 반려했습니다.',
+    decision:
+      '멜로디와 자연음, 수면 주파수를 트랙 세 개로 나눠서 멜로디가 끝나도 자연음은 계속 흐르게 했습니다. 그런데 오디오 인스턴스 세 개가 따로 놀아서 재생과 정지에 딜레이가 생겼습니다. ViewModel 하나가 세 개를 같이 관리하도록 묶었습니다. 회원과 음원, 좋아요 데이터는 Firebase Auth, Firestore, Storage, Cloud Functions로 설계했고 로그인은 Google, Apple, 카카오 소셜 로그인으로 연동했습니다. 음원을 올리고 태그를 다는 관리자 웹과 회사 홈페이지는 Next.js로 만들었습니다. 반려는 회원 탈퇴 기능을 만들고 약관을 앱 안에서 볼 수 있게 해서 해결했습니다.',
+    result:
+      '반복 재생할 때 끊기는 부분이 없어졌고 트랙마다 음량을 조절해 취향대로 조합할 수 있게 됐습니다. iOS와 Android 심사를 모두 통과해 출시했습니다.',
+    moreCases: [
+      {
+        topic: '재생',
+        problemTitle: '곡을 넘길 때마다 수면 주파수까지 처음부터 다시 재생',
+        numbers: [],
+        problem:
+          '곡을 넘기면 멜로디와 자연음만 바뀌면 되는데, 곡과 상관없는 수면 주파수 트랙까지 처음부터 다시 재생됐습니다.',
+        decision:
+          '곡을 넘길 때마다 플레이어 세 개 모두 setUrl로 음원을 다시 불러오고 볼륨과 반복 모드를 다시 설정하고 있었습니다. setUrl을 부르면 재생 위치가 0으로 돌아갑니다. 그래서 첫 초기화 여부로 나눠, 그 뒤 곡 전환에서는 멜로디와 자연음의 URL만 바꾸고 수면 주파수 플레이어는 잠깐 멈췄다가 이어서 재생하게 했습니다.',
+        result:
+          '곡을 넘겨도 수면 주파수가 처음으로 돌아가지 않고 이어서 재생되고, 전환할 때마다 같은 수면 주파수 파일을 다시 받던 요청도 없어졌습니다.',
+      },
+    ],
+    images: [
+      '/assets/projects/highsleep/highsleep-2.jpg',
+      '/assets/projects/highsleep/highsleep-3.jpg',
+      '/assets/projects/highsleep/highsleep-4.jpg',
+      '/assets/projects/highsleep/highsleep-5.jpg',
+      '/assets/projects/highsleep/highsleep-6.jpg',
+      '/assets/projects/highsleep/highsleep-7.jpg',
+    ],
+    wide: false,
+    logo: '/assets/projects/highsleep/highsleep-logo.svg',
+    tile: '#111116',
+    band: `linear-gradient(90deg, ${HIGHSLEEP_STOPS})`,
+    iconFull: true,
+  },
 ];
 
 /** 메인 Work 아래에 짧게 보여 주는 나머지 프로젝트. 상세 페이지는 없다. */
@@ -686,6 +686,13 @@ export const timeline: TimelineRow[] = [
     caseId: 'ticketrun',
   },
   { period: '2026.08', org: '학점은행제 경영학 학사', type: 'education' },
+  {
+    period: '2026.07 ~ 현재',
+    org: '제이위드미',
+    role: '스도쿠 리그, Companeer 운영',
+    type: 'work',
+    now: true,
+  },
   {
     period: '2026.07 ~ 현재',
     org: '스도쿠 리그',

@@ -27,15 +27,15 @@ const HERO_CARDS = [
   {
     id: 'companeer',
     name: 'Companeer',
-    label: 'AI 채점 일치율',
-    before: '87%',
-    after: '92~94%',
+    label: '입력 1회당 에디터 트랜잭션',
+    before: '2회',
+    after: '0.02회',
     position: 'lg:left-[10px] lg:top-[180px]',
   },
   {
     id: 'kkulkkuk',
     name: '꿀꺽',
-    label: '전화를 받은 뒤 무음',
+    label: '통화 연결 후 재활 음원까지',
     before: '15초',
     after: '0초',
     position: 'lg:left-[170px] lg:top-[250px]',
@@ -76,6 +76,9 @@ export default function Hero() {
         className='grid gap-12 pb-12 pt-16 md:pb-16 md:pt-24 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center'
       >
         <div>
+          <p data-reveal-item className='m-0 mb-4 text-[15px] font-medium text-muted'>
+            윤선웅 · 프로덕트 엔지니어
+          </p>
           <h1 className='text-[28px] font-semibold leading-[1.3] tracking-[-0.02em] md:text-[38px] lg:text-[30px] xl:text-[38px]'>
             <span data-reveal-item className='block'>
               사용자가 남는 이유를 데이터에서 찾고
@@ -85,8 +88,9 @@ export default function Hero() {
             </span>
           </h1>
           <p data-reveal-item className='mt-5 max-w-[620px] text-[17px] leading-[1.7] text-muted'>
-            실시간 대결 스도쿠 앱의 DAU를 38에서 107로 키우고 오늘의 스도쿠 완주 비율을 38%에서
-            61%로 올렸습니다. 구인구직 서비스의 지도 표시는 30초에서 2초로, 모의 티켓팅 서비스의
+            실시간 대결 스도쿠 앱을 개발 1개월 만에 출시해 회원 1,000명, App Store 보드 게임
+            34위를 기록했고 DAU를 38에서 107로, 오늘의 스도쿠 완주 비율을 38%에서 61%로
+            올렸습니다. 구인구직 서비스의 지도 표시는 30초에서 2초로, 모의 티켓팅 서비스의
             모바일 LCP는 6.46초에서 2.29초로 줄였습니다.
           </p>
           <ul
